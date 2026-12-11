@@ -1,0 +1,10 @@
+resources:
+  jobs:
+    productivity_refresh:
+      name: Rearc Productivity Refresh
+      max_concurrent_runs: 1
+
+      tasks:
+        - task_key: refresh_lakehouse
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.productivity_pipeline.id}

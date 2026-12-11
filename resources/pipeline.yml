@@ -1,0 +1,16 @@
+resources:
+  pipelines:
+    productivity_pipeline:
+      name: Rearc Productivity Lakehouse
+      catalog: ${var.catalog}
+      schema: bronze
+      serverless: true
+      continuous: false
+      edition: ADVANCED
+
+      configuration:
+        rearc.catalog: ${var.catalog}
+
+      libraries:
+        - glob:
+            include: ../src/pipeline/**

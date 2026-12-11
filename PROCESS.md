@@ -120,3 +120,53 @@ results will be documented as implementation progresses.
 ## 7. Retrospective
 
 To be completed after end-to-end implementation and testing.
+
+## Infrastructure Implementation and Validation
+
+### ADR-005: Managed Unity Catalog Volume
+
+Decision:
+Use a dedicated Unity Catalog catalog, four schemas,
+and a managed Volume for raw source data.
+
+Rationale:
+Databricks-managed storage removes the need for
+additional cloud infrastructure and provides a
+governed storage boundary.
+
+Provisioned infrastructure:
+
+- Catalog: rearc_productivity
+- Schemas: control, bronze, silver, gold
+- Managed Volume: rearc_productivity.bronze.raw_files
+
+Validation completed:
+
+- Databricks CLI authentication.
+- Python SDK authentication.
+- Catalog and schema verification.
+- Managed Volume accessibility.
+- Directory creation and file upload.
+- File listing and download.
+- SHA-256 integrity verification.
+- Temporary test resource cleanup.
+
+All Volume integration checks passed.
+
+### ADR-006: Repeatable Infrastructure Provisioning
+
+Decision:
+Maintain infrastructure creation statements in
+setup/unity_catalog.sql using IF NOT EXISTS.
+
+Rationale:
+Support repeatable, non-destructive provisioning
+and simplify environment setup for reviewers.
+
+Trade-off:
+SQL provisioning does not automatically reconcile
+configuration drift or existing access permissions.
+
+Production environments could use Terraform or
+supported declarative bundle resources for broader
+infrastructure lifecycle management.

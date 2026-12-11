@@ -1,0 +1,33 @@
+# Python virtual environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.databrickscfg
+.databricks/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local data and temporary files
+data/
+downloads/
+tmp/
+*.log
+
+# macOS
+.DS_Store
+
+# IDE configurations
+.vscode/
+.idea/
